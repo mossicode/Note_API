@@ -54,3 +54,12 @@ export const deleteNote = async (id: string) => {
   if (!res.ok) throw new Error("Failed to delete note")
   return res.json()
 }
+export const getNoteById = async (id: string) => {
+  const res = await fetch(`http://localhost:3000/api/notes/${id}`)
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch note")
+  }
+
+  return res.json()
+}

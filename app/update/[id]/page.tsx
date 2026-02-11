@@ -1,5 +1,4 @@
 "use client"
-
 import { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { getNotes, updateNote } from "../../../lib/notes"
@@ -12,6 +11,7 @@ export default function Page() {
   const [title, setTitle] = useState("")
   const [description, setDescription] = useState("")
   const [archived, setArchived] = useState(false)
+  const [loading, setLoading]=useState(false)
 
   useEffect(() => {
     const fetchNote = async () => {
@@ -33,16 +33,21 @@ export default function Page() {
     e.preventDefault()
 
     try {
+      setLoading(true)
       await updateNote(id as string, {
         title,
         description,
         archived,
       })
+      
 
-      router.push("/")
+    
       router.refresh()
+        router.push("/")
     } catch (error) {
       console.error(error)
+    }finally{
+      setLoading(false)
     }
   }
 
@@ -84,8 +89,8 @@ export default function Page() {
         />
       </div>
 
-      <button className="bg-blue-500 text-white py-3 rounded-lg">
-        Update
+      <button className="bg-blue-500 text-white py-3 w-xl mx-auto rounded-lg">
+        {loading?"loading":"Update"}
       </button>
     </form>
   )

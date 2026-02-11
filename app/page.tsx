@@ -1,5 +1,3 @@
-import CreateNote from "../components/create"
-import Update from "../components/update"
 import NoteCard from "../components/NoteCard"
 import Navbar from "../components/navbar/Navbar"
 
